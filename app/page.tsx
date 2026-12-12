@@ -36,7 +36,7 @@ export default function Home() {
   return (
     <>
       <header className={`${grid} pt-14 lg:pt-20`}>
-        <div className="animate-enter motion-reduce:animate-none lg:col-start-2">
+        <div className="animate-enter lg:col-start-2">
           <h1 className="text-base font-medium tracking-[-0.01em]">
             {site.name}
           </h1>
@@ -50,10 +50,7 @@ export default function Home() {
 
       <main id="main">
         <div className={`${grid} pt-14 pb-12 lg:pt-20 lg:pb-16`}>
-          <div
-            className="animate-enter motion-reduce:animate-none lg:col-start-2"
-            style={enter(1)}
-          >
+          <div className="animate-enter lg:col-start-2" style={enter(1)}>
             <div className="leading-relaxed">
               <p className="text-muted">
                 <span className="font-medium text-foreground">
@@ -74,7 +71,7 @@ export default function Home() {
               <span className="inline-flex items-center gap-1">
                 <a
                   href={`mailto:${site.email}`}
-                  className="group inline-flex items-center gap-1.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                  className="group link-underline inline-flex items-center gap-1.5 font-medium text-foreground transition-colors"
                 >
                   Get in touch
                   <ArrowRightIcon className="size-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
@@ -83,8 +80,7 @@ export default function Home() {
               </span>
               <TextLink
                 href={site.resume}
-                newTab
-                className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+                className="link-underline font-medium text-foreground"
               >
                 Resume
               </TextLink>
@@ -188,27 +184,20 @@ export default function Home() {
           <p className="leading-relaxed text-muted">{connect.note}</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
             <span className="inline-flex items-center gap-1.5">
-              <MailIcon
-                className="size-4 shrink-0 text-muted"
-                aria-hidden="true"
-              />
+              <MailIcon className="size-4 shrink-0 text-muted" />
               <a
                 href={`mailto:${site.email}`}
-                className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                className="link-underline font-medium transition-colors"
               >
                 {site.email}
               </a>
               <CopyButton value={site.email} label="Copy email address" />
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <FileTextIcon
-                className="size-4 shrink-0 text-muted"
-                aria-hidden="true"
-              />
+              <FileTextIcon className="size-4 shrink-0 text-muted" />
               <TextLink
                 href={site.resume}
-                newTab
-                className="font-medium underline decoration-border underline-offset-4 hover:decoration-foreground"
+                className="link-underline font-medium"
               >
                 Download Resume
               </TextLink>
@@ -226,7 +215,7 @@ export default function Home() {
 
       <footer className="border-t border-border">
         <div
-          className={`${grid} animate-enter py-10 text-xs text-muted motion-reduce:animate-none`}
+          className={`${grid} animate-enter py-10 text-xs text-muted`}
           style={enter(8)}
         >
           <div className="flex flex-wrap items-center justify-between gap-4 lg:col-start-2">

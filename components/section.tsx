@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
-// Three columns on large screens (label, content, aside); a single 30rem column below that.
+// Three columns on large screens (label, content, and an empty track that keeps
+// the content centered); a single 30rem column below that.
 export const grid =
   "mx-auto grid w-full max-w-[32.5rem] gap-y-5 px-5 lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_30rem_minmax(0,1fr)] lg:gap-x-10 lg:px-12 xl:px-20";
 
@@ -13,13 +14,11 @@ export function Section({
   id,
   title,
   step,
-  aside,
   children,
 }: {
   id: string;
   title: string;
   step: number;
-  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -28,7 +27,7 @@ export function Section({
       className="@container overflow-x-clip border-t border-border"
     >
       <div
-        className={`${grid} animate-enter py-12 motion-reduce:animate-none lg:py-16`}
+        className={`${grid} animate-enter py-12 lg:py-16`}
         style={enter(step)}
       >
         <h2
@@ -38,7 +37,6 @@ export function Section({
           {title}
         </h2>
         <div className="min-w-0">{children}</div>
-        {aside ? <div className="lg:text-right">{aside}</div> : null}
       </div>
     </section>
   );

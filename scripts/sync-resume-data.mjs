@@ -62,7 +62,7 @@ const resumeData = {
       company,
       period,
       subtitle: arrangement
-        ? `${role} | ${arrangement.replace(" · ", ", ")}`
+        ? `${role} | ${arrangement.replaceAll(" · ", ", ")}`
         : role,
       highlights: highlights ?? [],
     }),

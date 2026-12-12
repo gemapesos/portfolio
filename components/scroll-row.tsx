@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
 
 // A sideways row, after alexcarpenter.me's projects: it starts at the content
@@ -14,6 +14,9 @@ import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
 const row =
   "-mx-(--bleed) flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-(--bleed) pb-1 scroll-px-(--bleed) [--bleed:calc((100cqw_-_min(100cqw_-_2.5rem,30rem))_/_2)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden *:w-min *:shrink-0 *:snap-start sm:snap-none lg:-ml-1 lg:gap-6 lg:pr-12 lg:pl-1 xl:pr-20 lg:scroll-pl-1";
 
+const button =
+  "relative inline-grid size-7 cursor-pointer place-items-center rounded-xs border border-border text-muted transition-colors after:absolute after:-inset-1.5 after:content-[''] hover:text-foreground disabled:cursor-default disabled:opacity-35 disabled:hover:text-muted";
+
 export function ScrollRow({
   label,
   children,
@@ -25,16 +28,13 @@ export function ScrollRow({
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
 
-  const sync = useCallback(() => {
-    const el = listRef.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, []);
-
   useEffect(() => {
     const el = listRef.current;
     if (!el) return;
+    const sync = () => {
+      setCanPrev(el.scrollLeft > 4);
+      setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    };
     sync();
     el.addEventListener("scroll", sync, { passive: true });
     const observer = new ResizeObserver(sync);
@@ -43,12 +43,10 @@ export function ScrollRow({
       el.removeEventListener("scroll", sync);
       observer.disconnect();
     };
-  }, [sync]);
+  }, []);
 
   function nudge(direction: -1 | 1) {
-    const el = listRef.current;
-    if (!el) return;
-    el.scrollBy({ left: direction * 340, behavior: "smooth" });
+    listRef.current?.scrollBy({ left: direction * 340, behavior: "smooth" });
   }
 
   const hasOverflow = canPrev || canNext;
@@ -69,7 +67,7 @@ export function ScrollRow({
             onClick={() => nudge(-1)}
             disabled={!canPrev}
             aria-label={`Scroll ${label.toLowerCase()} left`}
-            className="relative inline-grid size-7 cursor-pointer place-items-center rounded-xs border border-border text-muted transition-colors after:absolute after:-inset-1.5 after:content-[''] hover:text-foreground disabled:cursor-default disabled:opacity-35 disabled:hover:text-muted"
+            className={button}
           >
             <ChevronLeftIcon className="size-3.5" />
           </button>
@@ -78,7 +76,7 @@ export function ScrollRow({
             onClick={() => nudge(1)}
             disabled={!canNext}
             aria-label={`Scroll ${label.toLowerCase()} right`}
-            className="relative inline-grid size-7 cursor-pointer place-items-center rounded-xs border border-border text-muted transition-colors after:absolute after:-inset-1.5 after:content-[''] hover:text-foreground disabled:cursor-default disabled:opacity-35 disabled:hover:text-muted"
+            className={button}
           >
             <ChevronRightIcon className="size-3.5" />
           </button>

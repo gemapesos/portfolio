@@ -17,6 +17,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-enter: none;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -35,6 +41,11 @@
       filter: blur(2px);
     }
   }
+}
+
+/* The underline shared by the page's prominent links and link-styled buttons. */
+@utility link-underline {
+  @apply underline decoration-border underline-offset-4 hover:decoration-foreground;
 }
 
 @layer base {

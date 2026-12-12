@@ -2,15 +2,14 @@ import { ArrowUpRightIcon } from "./icons";
 
 export function TextLink({
   href,
-  newTab = href.startsWith("http") || href.endsWith(".pdf"),
   className = "",
   children,
 }: {
   href: string;
-  newTab?: boolean;
   className?: string;
   children: string;
 }) {
+  const newTab = href.startsWith("http") || href.endsWith(".pdf");
   // When a long link wraps, the arrow moves down with the last word instead of
   // ending up on a line by itself.
   const lastWord = children.lastIndexOf(" ") + 1;

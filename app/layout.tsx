@@ -24,11 +24,8 @@ export const metadata: Metadata = {
     siteName: site.name,
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.description,
-  },
+  // Next.js fills the Twitter card (summary_large_image) from openGraph and the
+  // opengraph-image route.
 };
 
 export const viewport: Viewport = {

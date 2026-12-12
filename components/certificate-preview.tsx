@@ -9,9 +9,6 @@ import { TextLink } from "./text-link";
 
 export function CertificateCard({ cert }: { cert: Certification }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const verifyHost = cert.verifyUrl
-    ? new URL(cert.verifyUrl).hostname
-    : undefined;
 
   function open() {
     dialogRef.current?.showModal();
@@ -43,16 +40,12 @@ export function CertificateCard({ cert }: { cert: Certification }) {
               <button
                 type="button"
                 onClick={open}
-                className="cursor-pointer rounded-xs text-left underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                className="link-underline cursor-pointer rounded-xs text-left transition-colors"
               >
                 {cert.name}
               </button>
             ) : cert.verifyUrl ? (
-              <TextLink
-                href={cert.verifyUrl}
-                newTab
-                className="underline decoration-border underline-offset-4 hover:decoration-foreground"
-              >
+              <TextLink href={cert.verifyUrl} className="link-underline">
                 {cert.name}
               </TextLink>
             ) : (
@@ -109,7 +102,7 @@ export function CertificateCard({ cert }: { cert: Certification }) {
                 {cert.issuer} · Issued {cert.issued}
                 {cert.expires ? ` · Expires ${cert.expires}` : ""}
               </span>
-              {cert.credentialId || (cert.verifyUrl && verifyHost) ? (
+              {cert.credentialId || cert.verifyUrl ? (
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   {cert.credentialId ? (
                     <span className="inline-flex items-center gap-1">
@@ -123,12 +116,12 @@ export function CertificateCard({ cert }: { cert: Certification }) {
                       />
                     </span>
                   ) : null}
-                  {cert.verifyUrl && verifyHost ? (
+                  {cert.verifyUrl ? (
                     <TextLink
                       href={cert.verifyUrl}
-                      className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+                      className="link-underline font-medium text-foreground"
                     >
-                      {`Verify at ${verifyHost}`}
+                      {`Verify at ${new URL(cert.verifyUrl).hostname}`}
                     </TextLink>
                   ) : null}
                 </div>

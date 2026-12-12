@@ -38,7 +38,7 @@ export function Entry({
               src={logo}
               alt=""
               sizes="20px"
-              className="h-full w-full max-h-full max-w-full object-contain"
+              className="size-full object-contain"
             />
           </div>
         ) : null}
@@ -46,11 +46,7 @@ export function Entry({
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-medium">
               {href ? (
-                <TextLink
-                  href={href}
-                  newTab
-                  className="underline decoration-border underline-offset-4 hover:decoration-foreground"
-                >
+                <TextLink href={href} className="link-underline">
                   {title}
                 </TextLink>
               ) : (

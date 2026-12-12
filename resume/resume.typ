@@ -6,10 +6,9 @@
 
 #set document(title: data.site.name + " - Resume", author: data.site.name)
 #set page(paper: "a4", margin: (x: 1.9cm, y: 1.3cm))
-#set text(font: "Inter", size: 10pt, fill: black, lang: "en")
-#set par(leading: 0.55em, justify: false)
+#set text(font: "Inter", size: 10pt)
+#set par(leading: 0.55em)
 #set list(indent: 0.6em, body-indent: 0.6em, spacing: 0.5em)
-#show link: it => it
 
 #let section(title) = {
   v(0.8em)
@@ -18,6 +17,8 @@
   line(length: 100%, stroke: 0.5pt + black)
   v(0.2em)
 }
+
+#let entries(items, render) = items.map(render).join(v(0.3em))
 
 #let entry(left, right, sub: none) = {
   text(weight: "medium", left)
@@ -41,21 +42,16 @@
 #data.summary
 
 #section("Education")
-#for (i, item) in data.education.enumerate() {
-  if i > 0 { v(0.3em) }
-  entry(item.school, item.period, sub: item.degree)
-}
+#entries(data.education, item => entry(item.school, item.period, sub: item.degree))
 
 #section("Experience")
-#for (i, job) in data.experience.enumerate() {
-  if i > 0 { v(0.3em) }
+#entries(data.experience, job => {
   entry(job.company, job.period, sub: job.subtitle)
   if job.highlights.len() > 0 { list(..job.highlights) }
-}
+})
 
 #section("Projects")
-#for (i, project) in data.projects.enumerate() {
-  if i > 0 { v(0.3em) }
+#entries(data.projects, project => {
   let header = {
     project.title
     if project.links.len() > 0 {
@@ -67,13 +63,10 @@
   }
   entry(header, project.meta)
   list(project.description)
-}
+})
 
 #section("Certifications")
-#for (i, cert) in data.certifications.enumerate() {
-  if i > 0 { v(0.3em) }
-  entry(cert.name, cert.issued, sub: cert.subtitle)
-}
+#entries(data.certifications, cert => entry(cert.name, cert.issued, sub: cert.subtitle))
 
 #section("Skills")
 #data.skills.map(group => {

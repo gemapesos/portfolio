@@ -16,6 +16,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/sync-resume-data.mjs
-      - run: npm run typecheck
       - run: npm run lint
+      # Also type-checks the project with tsc.
       - run: npm run build

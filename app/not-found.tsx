@@ -23,7 +23,7 @@ export default function NotFound() {
         <div className="mt-6">
           <Link
             href="/"
-            className="group inline-flex items-center gap-1.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+            className="group link-underline inline-flex items-center gap-1.5 font-medium text-foreground transition-colors"
           >
             Back home
             <ArrowRightIcon className="size-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />

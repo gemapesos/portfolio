@@ -99,11 +99,11 @@ type SkillGroup = {
 
 export const skills: SkillGroup[] = [
   { label: "Languages", items: ["JavaScript", "Python"] },
-  { label: "Web", items: ["HTML", "CSS", "DOM Scraping"] },
+  { label: "Web", items: ["HTML", "CSS", "DOM Scraping", "Bookmarklets"] },
   { label: "Tools", items: ["Git", "GitHub", "Vercel"] },
   {
     label: "Exploring",
-    items: ["n8n", "Bookmarklets", "AI-assisted development & workflows"],
+    items: ["n8n", "AI-assisted development & workflows"],
   },
 ];
 

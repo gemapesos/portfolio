@@ -195,12 +195,13 @@ export default function Home() {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <FileTextIcon className="size-4 shrink-0 text-muted" />
-              <TextLink
+              <a
                 href={site.resume}
-                className="link-underline font-medium"
+                download
+                className="link-underline font-medium transition-colors"
               >
                 Download Resume
-              </TextLink>
+              </a>
             </span>
           </div>
         </Section>

@@ -41,7 +41,7 @@ export default function Home() {
             {site.name}
           </h1>
           {about.roles.map((role) => (
-            <p key={role} className="text-muted">
+            <p key={role} className="text-balance text-muted">
               {role}
             </p>
           ))}

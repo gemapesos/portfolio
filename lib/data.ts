@@ -15,7 +15,7 @@ export const site = {
   resume: "/Gean-Mapesos-Resume.pdf",
   location: "Manila, PH (UTC+8)",
   description:
-    "Software Engineering student at FEU Institute of Technology and Account Maintenance Specialist at Solutions4Ecommerce, building web and workflow automation tools.",
+    "Computer Science student at FEU Institute of Technology specializing in Software Engineering. I build web and workflow automation tools and work at Solutions4Ecommerce.",
   email: "mapesosgean@gmail.com",
   github: "https://github.com/gemapesos",
   linkedin: "https://www.linkedin.com/in/gean-mapesos-45514228b/",
@@ -23,7 +23,7 @@ export const site = {
 
 export const about = {
   roles: [
-    "Software Engineering Student at FEU Tech",
+    "Computer Science student at FEU Tech specializing in Software Engineering",
     "Account Maintenance Specialist at S4E",
   ],
   tagline: {

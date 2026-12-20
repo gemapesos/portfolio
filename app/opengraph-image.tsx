@@ -59,7 +59,7 @@ export default function OpengraphImage() {
               display: "flex",
               flexDirection: "column",
               marginTop: 24,
-              fontSize: 30,
+              fontSize: 27,
               lineHeight: 1.5,
               color: "#9f9fa9",
             }}

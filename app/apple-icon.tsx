@@ -1,7 +1,11 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
+
+const icon = await readFile(join(process.cwd(), "app/icon.svg"), "base64");
 
 export default function AppleIcon() {
   return new ImageResponse(
@@ -13,22 +17,15 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#09090b",
+          backgroundColor: "#fafafa",
         }}
       >
-        <svg
-          width="96"
-          height="96"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#fafafa"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m4 17 6-6-6-6" />
-          <path d="M12 19h8" />
-        </svg>
+        <img
+          src={`data:image/svg+xml;base64,${icon}`}
+          width={136}
+          height={136}
+          alt=""
+        />
       </div>
     ),
     size,

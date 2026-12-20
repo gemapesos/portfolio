@@ -67,7 +67,7 @@ export default function Home() {
                 {about.closing.after}
               </p>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="mt-8 grid w-fit grid-cols-[auto_auto] items-center justify-items-start gap-x-5 gap-y-3 min-[28rem]:flex min-[28rem]:flex-wrap">
               <span className="inline-flex items-center gap-1">
                 <a
                   href={`mailto:${site.email}`}

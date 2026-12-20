@@ -43,7 +43,7 @@ export function Entry({
           </div>
         ) : null}
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <h3 className="font-medium">
               {href ? (
                 <TextLink href={href} className="link-underline">

@@ -76,9 +76,9 @@ export function CertificateCard({ cert }: { cert: Certification }) {
           }}
           className="m-auto max-h-[90dvh] w-[min(92vw,56rem)] overflow-visible bg-transparent p-0 text-foreground backdrop:bg-black/75 backdrop:backdrop-blur-xs"
         >
-          <div className="overflow-hidden rounded-md border border-border bg-background shadow-2xl">
+          <div className="grid max-h-[inherit] grid-cols-1 grid-rows-[auto_minmax(8rem,1fr)_auto] overflow-y-auto overscroll-contain rounded-md border border-border bg-background shadow-2xl">
             <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-2.5">
-              <span className="truncate font-medium">{cert.name}</span>
+              <span className="font-medium text-balance">{cert.name}</span>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
@@ -88,22 +88,22 @@ export function CertificateCard({ cert }: { cert: Certification }) {
                 <XIcon className="size-4" />
               </button>
             </div>
-            <div className="bg-background p-3 sm:p-4">
+            <div className="flex items-center justify-center p-3 sm:p-4">
               <Image
                 src={cert.image}
                 alt={`${cert.name} certificate`}
                 sizes="(min-width: 1024px) 860px, 92vw"
                 placeholder="blur"
-                className="mx-auto max-h-[70dvh] w-auto rounded-xs object-contain outline -outline-offset-1 outline-black/10 dark:outline-white/15"
+                className="max-h-full w-auto rounded-xs object-contain outline -outline-offset-1 outline-black/10 dark:outline-white/15"
               />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border px-4 py-2.5 text-xs text-muted">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border px-4 py-3 text-xs text-muted">
               <span className="tabular-nums">
                 {cert.issuer} · Issued {cert.issued}
                 {cert.expires ? ` · Expires ${cert.expires}` : ""}
               </span>
               {cert.credentialId || cert.verifyUrl ? (
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                   {cert.credentialId ? (
                     <span className="inline-flex items-center gap-1">
                       <span>ID:</span>
